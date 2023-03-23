@@ -1,0 +1,6 @@
+/* pages/detection/camera/camera.wxss */
+#myCanvas {
+  width: 1300;
+  height: 700px;
+  border: 1px solid salmon;
+}

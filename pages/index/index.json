@@ -1,0 +1,8 @@
+{
+  "usingComponents": {
+    "detection": "/pages/detection/home/home",
+    "creative": "/pages/creative/home/home",
+    "painting": "/pages/painting/home/home",
+    "mine": "/pages/mine/home/home"
+  }
+}

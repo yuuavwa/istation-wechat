@@ -1,0 +1,60 @@
+<scroll-view scroll-y class="scrollPage">
+  <view class="UCenter-bg">
+    <!-- 必须使用button，否则无法open-type获取用户登陆信息 -->
+    <button class="cu-btn.shadow-blur bg-green" hidden="{{isLogin}}" open-type="getPhoneNumber" bindgetphonenumber="login">
+      微信快速登录
+    </button>
+    <view class="flex margin-xs padding-sm radius align-center" wx:if="{{isLogin}}">
+      <view class="cu-avatar xl round margin-left" style="background-image:url(https://ossweb-img.qq.com/images/lol/web201310/skin/big99008.jpg);"></view>
+      <view class="text" style="text-indent: 20rpx;">{{nickName}}</view>
+***REMOVED***
+
+    <image src="/images/wave.gif" mode="scaleToFill" class="gif-wave"></image>
+***REMOVED***
+  <view class="padding flex text-center text-grey bg-white shadow-warp">
+    <view class="flex flex-sub flex-direction solid-right">
+      <view class="text-xxl text-orange">{{odTotalNum}}</view>
+      <view class="margin-top-sm">
+        <text class="cuIcon-attentionfill"></text>探测总次数
+  ***REMOVED***
+***REMOVED***
+    <view class="flex flex-sub flex-direction solid-right">
+      <view class="text-xxl text-red">{{odTotalObjs}}</view>
+      <view class="margin-top-sm">
+        <text class="cuIcon-check"></text>识别物体总数
+  ***REMOVED***
+***REMOVED***
+    <view class="flex flex-sub flex-direction">
+      <view class="text-xxl text-green">{{odPoints}}</view>
+      <view class="margin-top-sm">
+        <text class="cuIcon-favorfill"></text>可用积分
+  ***REMOVED***
+***REMOVED***
+***REMOVED***
+  <view class="cu-list menu card-menu margin-top-xl margin-bottom-xl shadow-lg radius">
+    <view class="cu-item arrow">
+      <view class="content">
+        <text class="cuIcon-add text-red"></text>
+        <text class="text-grey">赚积分</text>
+  ***REMOVED***
+***REMOVED***
+    <view class="cu-item arrow">
+      <button class="cu-btn content" open-type="feedback">
+        <text class="cuIcon-writefill text-cyan"></text>
+        <text class="text-grey">提点建议</text>
+      </button>
+***REMOVED***
+    <view class="cu-item arrow">
+      <navigator class="content" url="/pages/mine/about/about" hover-class="none">
+        <image src="/images/logo.png" class="png" mode="aspectFit"></image>
+        <text class="text-grey">深入了解</text>
+      </navigator>
+***REMOVED***
+***REMOVED***
+  <view class="flex padding justify-center" wx:if="{{isLogin}}">
+    <button class="cu-btn.shadow-blur bg-red" bindtap="logout">
+      退出登陆
+    </button>
+***REMOVED***
+***REMOVED***
+</scroll-view>

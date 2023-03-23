@@ -1,0 +1,30 @@
+<detection wx:if="{{PageCur=='detection'}}"></detection>
+<creative wx:if="{{PageCur=='creative'}}"></creative>
+<painting wx:if="{{PageCur=='painting'}}"></painting>
+<mine wx:if="{{PageCur=='mine'}}"></mine>
+<view class="cu-bar tabbar bg-white shadow foot">
+  <view class="action" bindtap="NavChange" data-cur="detection">
+    <view class='cuIcon-cu-image'>
+      <image src="/images/tabbar/detection{{PageCur=='detection'?'_cur':''}}.png"></image>
+***REMOVED***
+    <view class="{{PageCur=='detection'?'text-green':'text-gray'}}">视探</view>
+***REMOVED***
+  <view class="action" bindtap="NavChange" data-cur="creative">
+    <view class='cuIcon-cu-image'>
+      <image src="/images/tabbar/creative{{PageCur=='creative'?'_cur':''}}.png"></image>
+***REMOVED***
+    <view class="{{PageCur=='creative'?'text-green':'text-gray'}}">问答</view>
+***REMOVED***
+  <view class="action" bindtap="NavChange" data-cur="painting">
+    <view class='cuIcon-cu-image'>
+      <image src="/images/tabbar/painting{{PageCur=='painting'?'_cur':''}}.png"></image>
+***REMOVED***
+    <view class="{{PageCur=='painting'?'text-green':'text-gray'}}">作画</view>
+***REMOVED***
+  <view class="action" bindtap="NavChange" data-cur="mine">
+    <view class='cuIcon-cu-image'>
+      <image src="/images/tabbar/mine{{PageCur=='mine'?'_cur':''}}.png"></image>
+***REMOVED***
+    <view class="{{PageCur=='mine'?'text-green':'text-gray'}}">我的</view>
+***REMOVED***
+</view>

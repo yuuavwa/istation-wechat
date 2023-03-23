@@ -1,0 +1,38 @@
+<cu-custom bgColor="bg-gradual-pink" isBack="{{true}}"><view slot="backText">返回</view><view slot="content">聊天</view></cu-custom>
+<scroll-view class="cu-chat" 
+  scroll-y="true"
+  scroll-top="{{ScrollTop}}"
+  style="height: {{ScrollViewHeight}}px;">
+  <block wx:for="{{chatList}}" wx:for-item="item" wx:key="item">
+    <view class="cu-item {{item.user=='me'?'self':''}}" id="{{'message_'+index}}">
+      <view wx:if="{{item.user=='bot'}}" class="cu-avatar radius bg-cyan">
+        <text class="cuIcon-creative"></text>
+  ***REMOVED***
+      <view class="main">
+        <view class="content shadow {{item.user=='me'?'bg-green':''}}">
+          <view wx:if="{{item.type=='typing'}}" class="cu-load loading chat" style="line-height: 1em;"></view>
+          <text user-select>{{item.message}}</text>
+    ***REMOVED***
+  ***REMOVED***
+      <view wx:if="{{item.user=='me'}}" class="cu-avatar radius bg-red">
+        <text class="cuIcon-my"></text>
+  ***REMOVED***
+***REMOVED***
+  </block>
+***REMOVED***
+</scroll-view>
+
+<view class="cu-bar foot input {{InputBottom!=0?'cur':''}}" style="bottom:{{InputBottom}}px">
+  <!-- <view class="action">
+    <text class="cuIcon-sound text-grey"></text>
+***REMOVED*** -->
+  <input class="solid-bottom" value="{{text}}" placeholder="输入问题..." 
+    bindconfirm="InputConfirm" confirm-hold="{{true}}" confirm-type="send"
+    bindfocus="InputFocus" bindblur="InputBlur" adjust-position="{{false}}" 
+    focus="{{false}}" maxlength="300" cursor-spacing="10"></input>
+  <!-- <view class="action">
+    <text class="cuIcon-emojifill text-grey"></text>
+***REMOVED***
+  <button class="cu-btn bg-green shadow" style="width: 18%;">发送</button> -->
+***REMOVED***
+</view>

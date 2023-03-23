@@ -1,0 +1,11 @@
+<!--pages/paiting/home/home.wxml-->
+
+<scroll-view scroll-y class="scrollPage">
+  <image src='/images/mine-bg.jpg' mode='widthFix' class='png' style='width:100%; height:10%'></image>
+  <view class="flex-sub text-center">
+  <view class="solid-bottom text-xl padding">
+    <text class="text-black text-bold">敬请期待！</text>
+***REMOVED***
+</view>
+***REMOVED***
+</scroll-view>

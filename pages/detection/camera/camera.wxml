@@ -1,0 +1,19 @@
+<!--pages/detection/camera/camera.wxml-->
+<cu-custom bgColor="bg-gradual-pink" isBack="{{true}}"><view slot="backText">返回</view><view slot="content">AI视探</view></cu-custom>
+<camera
+  wx:if="{{LiveCapture}}"
+  device-position="back"
+  flash="off"
+  frame-size="medium"
+  class="camera"
+  style="height:{{CameraBlockHeight}}px;">
+  <canvas id="canvas" type="2d" style="width: {{CameraBlockWidth}}px; height: {{CameraBlockHeight}}px; border: 1px solid salmon;"></canvas>
+</camera>
+
+<view class="container" wx:if="{{LiveCapture}}==false">
+  <image id="srcImg" src="{{ImgSRC}}" mode="aspectFit" class="image" bindtap="drawBox" style="position:relative;"></image>
+  <canvas id="srcCanvas" canvas-id="srcCanvas" class="canvas"
+    type="2d"
+    style="position:absolute;top:{{ImgCanvasTop}}px;left:{{ImgCanvasLeft}}px;width:{{ImgCanvasWidth}}px;height:{{ImgCanvasHeight}}px;border: 1px solid salmon;z-index:1;">
+  </canvas>
+</view>
