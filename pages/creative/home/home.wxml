@@ -1,5 +1,6 @@
 <scroll-view scroll-y class="scrollPage">
   <image src='/images/mine-bg.jpg' mode='widthFix' class='png' style='width:100%; height:10%'></image>
+  
   <view class="cu-card">
     <view class="cu-item bg-img shadow-blur" style="background-image: {{item.image}}" bindtap="toChatPage" data-url="{{item.url}}" wx:for="{{list_bots}}" wx:for-item="item" wx:key="item">
       <view class="cardTitle">
@@ -7,5 +8,6 @@
   ***REMOVED***
 ***REMOVED***
 ***REMOVED***
+
 ***REMOVED***
 </scroll-view>

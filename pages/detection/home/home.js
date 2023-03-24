@@ -7,10 +7,10 @@ Page({
    */
   data: {
     list_obj_counts: [
-      { title: '数人数', name: 'person', color: 'purple', icon: 'camera', toPage: 'camera' },
-      { title: '数车辆', name: 'car', color: 'mauve', icon: 'camera', toPage: 'camera'  },
-      { title: '数绵羊', name: 'sheep', color: 'pink', icon: 'camera', toPage: 'camera'  },
-      { title: '数苹果', name: 'apple', color: 'red', icon: 'camera', toPage: 'camera'  },
+      { title: '人类', name: 'person', color: 'purple', icon: 'camera', toPage: 'camera' },
+      { title: '车辆', name: 'car', color: 'mauve', icon: 'camera', toPage: 'camera'  },
+      { title: '绵羊', name: 'sheep', color: 'pink', icon: 'camera', toPage: 'camera'  },
+      { title: '苹果', name: 'apple', color: 'red', icon: 'camera', toPage: 'camera'  },
     ],
     list_typo_recognition: [
       { title: '错字识别', name: 'typo', color: 'purple', icon: 'camera' },

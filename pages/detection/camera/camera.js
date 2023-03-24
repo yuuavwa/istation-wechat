@@ -11,19 +11,35 @@ Page({
   data: {
     CameraBlockWidth: app.globalData.systemInfo.screenWidth,
     CameraBlockHeight: app.globalData.systemInfo.screenHeight - app.globalData.menuHeaderHeight,
-    predicting: false,
+    ImgBlockWidth: app.globalData.systemInfo.screenWidth,
+    ImgBlockHeight: app.globalData.systemInfo.screenWidth*240/320,
+    InPredicting: false,
     LiveCapture: false,
-    ImgSRC: '/images/logo.png',
+    ImgSRC: '/images/icon_camera.png',
     ImgCanvasWidth: 0,
     ImgCanvasHeight: 0,
     ImgCanvasLeft: 0,
-    ImgCanvasTop: 0
+    ImgCanvasTop: 0,
+    DetectTitle: '',
+    DetectName: '',
+    DetectNum: 0,
+    AlreadyDetected: false,
+    BtnText: '开始探测',
   },
 
   /**
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
+    this.setData({
+      DetectTitle: options.title,
+      DetectName: options.name
+    });
+    this.execDetect();
+  },
+
+  execDetect(){
+    
     let that = this;
     wx.chooseMedia({
       count: 1,
@@ -40,6 +56,7 @@ Page({
           wx.getImageInfo({
             src: tempFilePath,
             success(res) {
+              that.clearCanvas();
               console.log(res);
               let ImgWidth = res.width;
               let ImgHeight = res.height;
@@ -59,6 +76,10 @@ Page({
                 xOff = (that.data.ImgCanvasWidth-ImgWidth*RatioWidth)/2;
               }
               console.log(RatioWidth, RatioHeight, xOff, yOff);
+              that.setData({
+                InPredicting: true,
+                BtnText: '识别探测中...',
+              });
               wx.uploadFile({
                 filePath: tempFilePath,
                 url: 'https://tt.addpcn.com:443/v1/object-detection/yolov5',
@@ -66,9 +87,13 @@ Page({
                 success: function (res) {
                   const dRecs = JSON.parse(res.data)
                   let dobjs = [];
-                  
+                  let CntNum = 0;
                   dRecs.forEach(recInfo => {
                     console.log("original recinfo:", recInfo);
+                    if (recInfo.name!=that.data.DetectName){
+                      return;  // in forEach return for continue
+                    }
+                    CntNum = CntNum + 1;
                     let xminCanvas = recInfo.xmin*RatioWidth;
                     let yminCanvas = recInfo.ymin*RatioHeight;
                     let xmaxCanvas = recInfo.xmax*RatioWidth;
@@ -85,13 +110,24 @@ Page({
                       score: recInfo.confidence,
                       class: recInfo.name,
                     };
-                    console.log(dobj);
                     dobjs.push(dobj);
                   });
-                  that.drawRects(dobjs);
+                  console.log("name:", that.data.DetectName, ', number:', CntNum);
+                  that.setData({
+                    DetectNum: CntNum,
+                    AlreadyDetected: true,
+                    BtnText: '继续探测',
+                    InPredicting: false,
+                  }, ()=>{
+                    console.log(dobjs);
+                    that.drawRects(dobjs);
+                  });
                 },
                 fail: function(res){
                   console.log(res);
+                  that.setData({
+                    BtnText: '继续探测',
+                  });
                   wx.showModal({
                     title: "提示",
                     content: res,
@@ -112,7 +148,6 @@ Page({
       }
     })
   },
-
   
   /**
    * 生命周期函数--监听页面初次渲染完成
@@ -150,6 +185,22 @@ Page({
         canvas.height = res[0].height * dpr;
         ctx.scale(dpr, dpr);
         model.drawBoxes(ctx, dobjs);
+    });
+  },
+
+  clearCanvas(){
+    wx.createSelectorQuery()
+    .select('#srcCanvas') // 在 WXML 中填入的 id
+    .fields({ node: true, size: true })
+    .exec((res) => {
+        // Canvas 对象
+        const canvas = res[0].node;
+        // 渲染上下文
+        const ctx = canvas.getContext('2d');
+        // 这里设备像素一定要重新设置，否则画出来的线条位置不对！
+        canvas.width = res[0].width * dpr;
+        canvas.height = res[0].height * dpr;
+        ctx.clearRect(0,0,canvas.width, canvas.height);
     });
   },
   

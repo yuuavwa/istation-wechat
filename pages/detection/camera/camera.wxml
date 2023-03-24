@@ -11,9 +11,23 @@
 </camera>
 
 <view class="container" wx:if="{{LiveCapture}}==false">
-  <image id="srcImg" src="{{ImgSRC}}" mode="aspectFit" class="image" bindtap="drawBox" style="position:relative;"></image>
+  <image id="srcImg" src="{{ImgSRC}}" 
+    mode="aspectFit" class="image" 
+    bindtap="execDetect"
+    style="position:relative;width:{{ImgBlockWidth}}px;height:{{ImgBlockHeight}};"></image>
   <canvas id="srcCanvas" canvas-id="srcCanvas" class="canvas"
     type="2d"
     style="position:absolute;top:{{ImgCanvasTop}}px;left:{{ImgCanvasLeft}}px;width:{{ImgCanvasWidth}}px;height:{{ImgCanvasHeight}}px;border: 1px solid salmon;z-index:1;">
   </canvas>
+</view>
+<view class="flex-sub text-center">
+  <view class="solid-bottom text-xl padding">
+    <text class="text-black text-bold" wx:if="{{InPredicting==false}}">探测目标"{{DetectTitle}}"，识别数量为: {{DetectNum}}</text>
+***REMOVED***
+</view>
+<view class="padding flex flex-direction">
+  <button class="cu-btn bg-orange margin-tb-xs lg"
+    style="margin: 0%;height:50px;width:100%;padding: 0%;"
+    disabled="{{InPredicting}}" 
+    bindtap="execDetect">{{BtnText}}</button>
 </view>

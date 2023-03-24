@@ -3,7 +3,7 @@
     <view class="flex solid-bottom padding justify-center">
       <!-- <image src="/images/logo.png" class="png image" mode="widthFix"></image> -->
       <view class="radius solid-right">
-        <image src="/images/logo.png" style="height: 96rpx; width: 96rpx;"></image>
+        <image src="/images/zcz_trsp.png" style="height: 96rpx; width: 96rpx;"></image>
   ***REMOVED***
 
       <view class="padding-sm margin-xs radius">
@@ -19,7 +19,7 @@
 ***REMOVED***
 ***REMOVED***
   <view class='nav-list padding bg-white'>
-    <navigator hover-class='none' url="/pages/detection/{{item.toPage}}/{{item.toPage}}" class="nav-li bg-{{item.color}}" wx:for="{{list_obj_counts}}" wx:for-item="item" wx:key="item">
+    <navigator hover-class='none' url="/pages/detection/{{item.toPage}}/{{item.toPage}}?name={{item.name}}&title={{item.title}}" class="nav-li bg-{{item.color}}" wx:for="{{list_obj_counts}}" wx:for-item="item" wx:key="item">
       <view class="nav-title">{{item.title}}</view>
       <view class="nav-name">{{item.name}}</view>
       <text class='cuIcon-{{item.icon}}'></text>

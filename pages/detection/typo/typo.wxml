@@ -1,15 +1,11 @@
 <!--pages/detection/typo/typo.wxml-->
 <cu-custom bgColor="bg-gradual-pink" isBack="{{true}}"><view slot="backText">返回</view><view slot="content">错字识别</view></cu-custom>
-<view class="container page" data-weui-theme="{{theme}}">
-  <view><canvas type="webgl" id="webgl" style="width: {{width}}px; height: {{height}}px" bindtouchend="onTouchEnd">
-    </canvas></view>
-  <view wx:if="{{textContentList}}">
-    <view wx:for="{{textContentList}}">
-      <text wx:if="{{item.subtext != undefined && item.centerX != undefined}}" style="position:absolute; top:{{item.centerY}}px; left:{{item.centerX}}px">{{item.subtext}}</text>
-***REMOVED***
-***REMOVED***
-  <view class="page-body-text tc" style="position:relative; height:20%">
-    <text>提示：将摄像头对准图片的文字, 下方显示检测到的文字</text>
-    <text style="position:absolute; top:30%; left:0%">{{wholeText}}</text>
+<scroll-view scroll-y class="scrollPage">
+  <image src='/images/mine-bg.jpg' mode='widthFix' class='png' style='width:100%; height:10%'></image>
+  <view class="flex-sub text-center">
+  <view class="solid-bottom text-xl padding">
+    <text class="text-black text-bold">敬请期待！</text>
 ***REMOVED***
 </view>
+***REMOVED***
+</scroll-view>
