@@ -9,14 +9,19 @@
         <text class="cuIcon-creative"></text>
   ***REMOVED***
       <view class="main">
+        <view wx:if="{{item.type=='typing'}}" class="cu-load loading chat" style="line-height: 1em;"></view>
+        <view wx:if="{{item.type=='abnormal'}}" class="action" data-msgid='{{index}}' data-msgtext="{{item.message}}" bindtap="ResendMsg">
+          <text class="cuIcon-refresh text-orange text-l">重新发送</text>
+    ***REMOVED***
+        <view wx:if="{{item.type=='sending'}}" class="cu-send sending chat" style="line-height: 1em;"></view>
         <view class="content shadow {{item.user=='me'?'bg-green':''}}">
-          <view wx:if="{{item.type=='typing'}}" class="cu-load loading chat" style="line-height: 1em;"></view>
           <text user-select>{{item.message}}</text>
     ***REMOVED***
   ***REMOVED***
       <view wx:if="{{item.user=='me'}}" class="cu-avatar radius bg-red">
         <text class="cuIcon-my"></text>
   ***REMOVED***
+      <view wx:if="{{item.user=='me' && item.type=='abnormal'}}" class="tip">发送失败</view>
 ***REMOVED***
   </block>
 ***REMOVED***
@@ -29,7 +34,7 @@
   <input class="solid-bottom" value="{{text}}" placeholder="输入问题..." 
     bindconfirm="InputConfirm" confirm-hold="{{true}}" confirm-type="send"
     bindfocus="InputFocus" bindblur="InputBlur" adjust-position="{{false}}" 
-    focus="{{false}}" maxlength="300" cursor-spacing="10"></input>
+    focus="{{false}}" maxlength="2048" cursor-spacing="10"></input>
   <!-- <view class="action">
     <text class="cuIcon-emojifill text-grey"></text>
 ***REMOVED***

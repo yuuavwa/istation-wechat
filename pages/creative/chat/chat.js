@@ -35,21 +35,34 @@ Page({
       this.updateScrollTop();
     })
   },
-  InputConfirm(e){
-    console.log(e);
-    let message = e.detail.value;
+  ResendMsg(e){
+    let message = e.currentTarget.dataset.msgtext;
+    let idx = e.currentTarget.dataset.msgid;
+    let chatList = this.data.chatList;
+    if (chatList.length > 0 && chatList[idx].type == 'abnormal') {
+      chatList.splice(idx, 1);
+    }
+    this.setData({chatList: chatList});
+    return this.execChat(message);
+  },
+  execChat: function(message){
+    if (message=="" || message.length==0 || message.trim()==""){
+      return
+    }
     let prompt = this.data.pastContext + message
     let chatList = this.data.chatList;
 
-    chatList.push({type: 'normal', user: 'me', message: message});
-    chatList.push({type: 'typing', user: 'bot', message: '输入中...'});
+    chatList.push({type: 'sending', user: 'me', message: message});
+    // chatList.push({type: 'typing', user: 'bot', message: '输入中...'});
     this.setData({
+      inSending: true,
       text: '',
       chatList: chatList
     }, ()=>{
       let successRes = null;
       let failRes = null;
       this.updateScrollTop();
+      console.log(prompt);
       wx.request({
         url: 'https://tt.addpcn.com:443/message',
         method: 'POST',
@@ -61,24 +74,47 @@ Page({
         //   cookie: 'sticky=' + this.data.conversationCookie,
         //   Authorization: 'Bearer ' + app.globalData.user.token,
         // },
-        success: (res) => { successRes = res; },
-        fail: (err) => { failRes = err; },
+        success: (res) => { 
+          successRes = res; 
+          
+        },
+        fail: (err) => {
+          failRes = err;
+          
+        },
         complete: () => {
           if (successRes) {
             console.log('success res:', successRes);
             let resp_msg = successRes?.data?.resmsg?.choices[0]?.message?.content;
             if (resp_msg != undefined){
+              if (chatList.length > 0 && chatList[chatList.length-1].type == 'sending') {
+                chatList.pop();
+              }
+              chatList.push({type: 'normal', user: 'me', message: message});
+              chatList.push({type: 'normal', user: 'bot', message: successRes?.data?.resmsg?.choices[0]?.message?.content || '网络异常，请重新发送'});
               this.setData({
-                pastContext: this.data.pastContext + prompt + '\n' + resp_msg + '\n'
+                pastContext: prompt + '\n' + resp_msg + '\n'
               });
+            }else{
+              // return but failed
+              if (chatList.length > 0 && chatList[chatList.length-1].type == 'sending') {
+                chatList.pop();
+              }
+              chatList.push({type: 'abnormal', user: 'me', message: message});
             }
           } else {
+            // just request failed
             console.log('fail res:', failRes);
+            if (chatList.length > 0 && chatList[chatList.length-1].type == 'sending') {
+              chatList.pop();
+            }
+            chatList.push({type: 'abnormal', user: 'me', message: message});
           }
-          if (chatList.length > 0 && chatList[chatList.length-1].type == 'typing') {
-            chatList.pop();
-          }
-          chatList.push({type: 'normal', user: 'bot', message: successRes?.data?.resmsg?.choices[0]?.message?.content || '网络异常，请重新发送'});
+          // if (chatList.length > 0 && chatList[chatList.length-1].type == 'typing') {
+          //   chatList.pop();
+          // }
+          // chatList.push({type: 'normal', user: 'bot', message: successRes?.data?.resmsg?.choices[0]?.message?.content || '网络异常，请重新发送'});
+
           this.setData({
             chatList: chatList,
             text: ''
@@ -88,6 +124,12 @@ Page({
         },
       })
     })
+  },
+
+  InputConfirm(e){
+    console.log(e);
+    let message = e.detail.value;
+    return this.execChat(message);
   },
 
   updateScrollTop: function () {

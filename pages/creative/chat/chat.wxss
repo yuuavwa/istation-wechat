@@ -2,3 +2,37 @@
 page{
   padding-bottom: 100rpx;
 }
+
+.cuIcon-sending:before {
+	content: "\e64f";
+}
+.cu-chat .cu-item .tip {
+	position: absolute;
+	font-size: 24rpx;
+	color: var(--grey);
+	width: calc(100% - 320rpx);
+	bottom: 20rpx;
+	left: 160rpx;
+}
+
+
+.cu-send {
+	display: block;
+	line-height: 3em;
+	text-align: center;
+}
+
+.cu-send::before {
+	font-family: "cuIcon";
+	display: inline-block;
+	margin-right: 6rpx;
+}
+
+.cu-send.sending::before {
+	content: "\e67a";
+	animation: cuIcon-spin 2s infinite linear;
+}
+
+.cu-send.sending::after {
+	content: "发送中...";
+}
