@@ -1,0 +1,51 @@
+<cu-custom bgColor="bg-gradual-pink" isBack="{{true}}"><view slot="backText">返回</view><view slot="content">关于</view></cu-custom>
+<view class="cu-bar bg-white solid-bottom margin-top">
+    <view class="action">
+      <text class="cuIcon-title text-blue">项目介绍</text>
+    </view>
+  </view>
+  <view class="padding bg-white">
+    <view class="indent-text" style="text-indent: 2em;">
+      本项目用到AI智能识别技术，能够快速识别出特定的目标和场景，提升相关人员的工作效率，帮助小朋友更快乐更高效地学习。
+    </view>
+  </view>
+  <view class="cu-bar bg-white solid-bottom margin-top">
+    <view class="action">
+      <text class="cuIcon-title text-blue">团队成员</text>
+    </view>
+  </view>
+  <view class="padding bg-white">
+    <view class="indent-text" style="text-indent: 2em;">
+      YVw, 曾就职于网宿科技、阿里云、大型国有企业，在数据库、分布式文件系统、云计算等领域均有所涉略，主要从事研发及架构等相关工作。
+    </view>
+    <view class="indent-text padding-tb-xs" style="text-indent: 2em;">
+      D神，先后就职于网宿科技、腾讯云等互联网企业，在物联网、云计算、AI无人自动驾驶领域有相当多的积累和技术沉淀。主要从事架构及运维等工作，对AI相关的解决方案有丰富的经验。
+    </view>
+  </view>
+  <view class="cu-bar bg-white solid-bottom margin-top">
+    <view class="action">
+      <text class="cuIcon-title text-blue">团队愿景</text>
+    </view>
+  </view>
+  <view class="padding bg-white">
+    <view class="indent-text" style="text-indent: 2em;">
+      我们希望通过AI赋能社会、服务大众，让人人都能快乐学习、高效工作，享受更有品质的生活。
+    </view>
+  </view>
+  <view class="cu-bar bg-white solid-bottom margin-top">
+    <view class="action">
+      <text class="cuIcon-title text-blue">合作交流</text>
+    </view>
+  </view>
+  <view class="padding bg-white">
+    <view class="indent-text" style="text-indent: 2em;">
+      我们期待用户反馈相关需求场景，同时也在寻求有需要的企业主进行合作。如有想法，可通过以下方式联系我们：
+    </view>
+    <view class="indent-text padding-tb-xs" style="text-indent: 2em;">
+      客服微信1：hhyanAt2022
+    </view>
+    <!-- <view class="indent-text" style="text-indent: 2em;">
+      客服邮箱：hhyan.go@foxmail.com
+    </view> -->
+  </view>
+  <view class='cu-tabbar-height'></view>
